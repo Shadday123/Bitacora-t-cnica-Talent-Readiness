@@ -1,8 +1,13 @@
 package dosw.bitacora.semana2.patrones.Ejercicio1;
 
-public class NotificacionPUSH implements Notificacion{
+/**
+ * Implementación concreta de Notificacion para mensajes PUSH.
+ * Contiene el mensaje y muestra por pantalla la simulación del envío.
+ */
+public class NotificacionPUSH implements Notificacion {
     private String mensaje;
-    public NotificacionPUSH(String mensaje){
+
+    public NotificacionPUSH(String mensaje) {
         this.mensaje = mensaje;
     }
 
@@ -11,5 +16,4 @@ public class NotificacionPUSH implements Notificacion{
         System.out.println("Enviado al push");
         System.out.println(mensaje);
     }
-
 }
