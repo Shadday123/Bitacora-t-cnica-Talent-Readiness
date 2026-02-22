@@ -1,7 +1,7 @@
 package dosw.bitacora.semana3.factorymethod;
 
 public class Main {
-    public static void main(String[][] args){
+    public static void main(String[] args){
         PaymentProcessor processor;
         processor = new CreditCardProcessor();
         processor.processPayment(100);
