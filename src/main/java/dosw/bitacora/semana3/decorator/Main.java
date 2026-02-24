@@ -24,8 +24,10 @@ public class Main {
 
         Barco barcoFinal = configuracion.stream()
                 .map(mejoras::get)
-                .reduce(barcoBase,
-                        (barco, decorador) -> decorador.apply(barco)
+                .reduce(
+                        barcoBase,
+                        (barco, decorador) -> decorador.apply(barco),
+                        (b1, b2) -> b2
                 );
 
         System.out.println(barcoFinal.getDecripcion());
