@@ -80,5 +80,5 @@ public class DOWSAnalytics {
                 .max(Map.Entry.comparingByValue())
                 .get()
                 .getKey();
-    }
+    }}
 
