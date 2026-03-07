@@ -3,6 +3,8 @@ package dosw.bitacore.corte2.semana1;
 import dosw.bitacora.corte1.semana1.Estudiante;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class DOWSAnalytics {
     List<Student> estudiantes;
@@ -24,12 +26,14 @@ public class DOWSAnalytics {
         return nombres;
     }
 
-    public double calcularPromedio() {
-        return estudiantes.stream()
-                .flatMap(est -> est.grades.stream())
-                .mapToDouble(grade -> grade.score)
-                .average()
-                .orElse(0);
-    }
-
-}
+    public String materiaConMasReprobaciones(List<Student> students) {
+        return students.stream()
+                .flatMap(s -> s.grades.stream())
+                .filter(g -> !g.passed)
+                .collect(Collectors.groupingBy(g -> g.subject, Collectors.counting()))
+                .entrySet()
+                .stream()
+                .max(Map.Entry.comparingByValue())
+                .get()
+                .getKey();
+    }}
