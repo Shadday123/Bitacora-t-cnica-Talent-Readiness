@@ -91,11 +91,36 @@ public class DOWSAnalytics {
                 .getKey();
     }
 
-    //** ---4 Punto --
-    public static Map<String, Double> MateriasReprobadasEquipo(List<Student> estudiantes) {
+    //** ---6 Punto --
+    public static Map<String, Long> materiasReprobadasPorEquipo(List<Student> estudiantes) {
         return estudiantes.stream()
-                .flatMap(g -> g.grades.stream())
-                .collect(Collectors.groupingBy( g -> g.subject,Collectors.counting()))
+                .collect(Collectors.groupingBy(
+                        s -> s.team,
+                        Collectors.flatMapping(
+                                s -> s.grades.stream()
+                                        .filter(g -> !g.passed),
+                                Collectors.counting()
+                        )
+                ));
     }
 
+    //** --7 Punto --
+
+    public static List<Student> estudiantesMasMaterias(List<Student> estudiantes) {
+        return estudiantes.stream()
+                .collect(Collectors.groupingBy(
+                        s -> s,
+                        Collectors.flatMapping(
+                                g -> g.grades.stream().filter(p -> p.passed),
+                                Collectors.counting()
+                        )
+                ))
+                .entrySet()
+                .stream()
+                .sorted(Map.Entry.<Student, Long>comparingByValue().reversed())
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .toList();
+    }
+}
 
