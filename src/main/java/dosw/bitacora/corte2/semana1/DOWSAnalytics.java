@@ -1,6 +1,4 @@
-package dosw.bitacore.corte2.semana1;
-
-import dosw.bitacora.corte1.semana1.Estudiante;
+package dosw.bitacora.corte2.semana1;
 
 import java.util.List;
 import java.util.Map;
@@ -44,9 +42,6 @@ public class DOWSAnalytics {
             return 0;
         }
     }
-
-
-
 
     //** ---9 Punto --
     public static String materiaConMasReprobaciones(List<Student> estudiantes) {

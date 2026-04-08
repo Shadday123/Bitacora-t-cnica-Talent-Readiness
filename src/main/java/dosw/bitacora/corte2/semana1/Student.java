@@ -1,4 +1,4 @@
-package dosw.bitacore.corte2.semana1;
+package dosw.bitacora.corte2.semana1;
 
 import java.util.List;
 
